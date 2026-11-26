@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import itertools
 from graficadores.base_grafica import BaseGrafico
-from schemas.schemas import PeticionSerieTemporal
+from schemas import PeticionSerieTemporal
 
 class SerieTemporalGrafico(BaseGrafico):
 
@@ -31,11 +31,3 @@ class SerieTemporalGrafico(BaseGrafico):
             )
 
         ax.tick_params(axis='x', rotation=self.ROTACION_FECHAS)
-
-def dibujar(peticion: PeticionSerieTemporal) -> bytes:
-    """
-   Enrutamiento a api/router.py
-    """
-
-    graficador = SerieTemporalGrafico(estilo=peticion.estetica)    
-    return graficador.render(peticion)

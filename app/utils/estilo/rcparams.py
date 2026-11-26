@@ -69,11 +69,3 @@ def aplicar_estilo(
 
     plt.rcParams.update(config_rc)
     return tipografia
-
-def sincronizar_seaborn():
-    """Sincroniza la paleta corporativa principal con Seaborn si está instalado."""
-    try:
-        import seaborn as sns
-        sns.set_palette(paleta_colores)
-    except Exception:
-        pass

@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 from graficadores.base_grafica import BaseGrafico
-from schemas.schemas import PeticionDispersion
+from schemas import PeticionDispersion
 
 
 class DispersionGrafico(BaseGrafico):
@@ -30,11 +30,3 @@ class DispersionGrafico(BaseGrafico):
         if not peticion.estetica.ylabel:
             label_y = f"{var_y.nombre} ({var_y.unidades})" if var_y.unidades else var_y.nombre
             ax.set_ylabel(label_y, fontproperties=self.props_tipograficas["etiquetas"])
-
-
-def dibujar(peticion: PeticionDispersion) -> bytes:
-    """
-    Enrutamiento a api/router.py
-    """
-    graficador = DispersionGrafico(estilo=peticion.estetica)
-    return graficador.render(peticion)

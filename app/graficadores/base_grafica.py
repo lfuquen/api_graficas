@@ -1,8 +1,8 @@
 from io import BytesIO
 from abc import ABC, abstractmethod
 import matplotlib.pyplot as plt
-from schemas.schemas import EsteticaSchema
-from utils.estilo import aplicar_estilo, roles_tipograficos, aplicar_marca_agua, marca_agua_localizada, marca_agua_malla
+from schemas import EsteticaSchema
+from utils.estilo import aplicar_estilo, aplicar_marca_agua
 
 class BaseGrafico(ABC):
     PROYECCION = None                  # 'polar' u otra proyeccion; None = cartesiano
@@ -50,15 +50,15 @@ class BaseGrafico(ABC):
         """
         opcion_marca = self.estilo.tipo_marca_agua
         if opcion_marca is None:
-            return  
-            
-        if "aplicar_marca_agua" in globals():
-            aplicar_marca_agua(fig, modo=opcion_marca)
-        else:
-            if opcion_marca == "malla":
-                marca_agua_malla(fig)
-            else:
-                marca_agua_localizada(fig, modo=opcion_marca)
+            return
+        aplicar_marca_agua(fig, modo=opcion_marca)
+
+    @classmethod
+    def dibujar(cls, peticion) -> bytes:
+        """
+        Punto de entrada usado por api/router.py: crea el graficador con la estetica de la peticion y la dibuja.
+        """
+        return cls(estilo=peticion.estetica).render(peticion)
 
     def render(self, peticion) -> bytes:
         """

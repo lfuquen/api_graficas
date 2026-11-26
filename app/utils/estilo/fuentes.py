@@ -1,6 +1,9 @@
 import os
+import logging
 import matplotlib.font_manager as fm
 from core.config import settings
+
+logger = logging.getLogger(__name__)
 
 ruta_fuentes = settings.RUTA_FUENTES
 FUENTE_PREDETERMINADA = "helvetica"
@@ -16,7 +19,7 @@ fuentes_disponibles = {
         "regular": os.path.join(ruta_fuentes, "eurostile.ttf"),
         "bold": os.path.join(ruta_fuentes, "eurostile_boldregular.ttf"),
         "italic": os.path.join(ruta_fuentes, "helvetica_oblique.ttf"),
-        "bold_italic": os.path.join(ruta_fuentes, "helvetica_compressed.ttf")
+        "bold_italic": os.path.join(ruta_fuentes, "helvetica_compressed.otf")
     },
     "FiraSans": {
         "regular": os.path.join(ruta_fuentes, "firasans_regular.ttf"),
@@ -44,21 +47,31 @@ MAPEO_ROLES_PREDETERMINADO = {
     "leyenda": "regular"
 }
 
-def registrar_fuentes(fuente: str = MAPEO_ROLES_PREDETERMINADO):
-    """Registra en Matplotlib todas las variantes de la fuente seleccionada."""
+# Fuentes ya registradas en el proceso: addfont agrega la fuente de nuevo en cada llamada
+_fuentes_registradas: set = set()
+
+
+def registrar_fuentes(fuente: str = FUENTE_PREDETERMINADA) -> None:
+    """
+    Registra en Matplotlib todas las variantes de la fuente seleccionada.
+    Idempotente: solo registra la primera vez por proceso.
+    """
+    if fuente in _fuentes_registradas:
+        return
     if fuente not in fuentes_disponibles:
         raise ValueError(f"Fuente '{fuente}' no definida en fuentes_disponibles.")
-    
-    for estilo, ruta in fuentes_disponibles[fuente].items():
+
+    for ruta in fuentes_disponibles[fuente].values():
         if os.path.exists(ruta):
             fm.fontManager.addfont(ruta)
         else:
-            print(f"Advertencia: Ruta de fuente no encontrada en {ruta}")
+            logger.warning("Ruta de fuente no encontrada: %s", ruta)
+    _fuentes_registradas.add(fuente)
 
 
 def roles_tipograficos(
-    fuente: str = MAPEO_ROLES_PREDETERMINADO, 
-    ajustes_roles: dict = None #
+    fuente: str = FUENTE_PREDETERMINADA,
+    ajustes_roles: dict = None
 ) -> dict:
     """
     Genera los objetos FontProperties para cada rol.
