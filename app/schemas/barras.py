@@ -5,8 +5,13 @@ from .comun import EsteticaSchema, TipoMarcaAgua, MAX_CATEGORIAS, MAX_SERIES
 
 class EsteticaBarrasSchema(EsteticaSchema):
     """
+<<<<<<< HEAD
     Campos exclusivos de barras. Deben coincidir con EstiloBarras (utils/estilo/estilo_barras.py);
     lo verifica tests/test_contratos.py.
+=======
+    Campos exclusivos de barras. Deben coincidir con EstiloBarras (utils/estilo/estilo_barras.py):
+    desde_estetica ignora en silencio los campos con nombre distinto.
+>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
     """
     xlabel: Optional[str] = ""  # Heredado de EsteticaSchema; explicito por claridad del contrato
     tipo_marca_agua: Optional[TipoMarcaAgua] = Field(default="centro")  # Heredado; explicito por claridad del contrato

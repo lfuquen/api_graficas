@@ -4,3 +4,9 @@ __pycache__/
 salidas/
 fuentes/
 .pytest_cache/
+<<<<<<< HEAD
+=======
+tests/
+pytest.ini
+requirements-dev.txt
+>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)

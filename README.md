@@ -19,6 +19,7 @@ uvicorn app.main:app --reload
 
 ## Dependencias
 
+<<<<<<< HEAD
 - `requirements.txt`: lo que la API necesita para funcionar.
 - `requirements-dev.txt`: lo anterior más las herramientas de desarrollo (notebooks).
 
@@ -26,6 +27,12 @@ Con el entorno activo:
 
 ```bash
 pip install -r requirements-dev.txt
+=======
+`requirements.txt` contiene lo que la API necesita para funcionar. Con el entorno activo:
+
+```bash
+pip install -r requirements.txt
+>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 ```
 
 ## Endpoints de operación
@@ -64,6 +71,7 @@ Ejemplo: `API_GRAFICAS_NIVEL_LOG=DEBUG bash run_server-dev.sh`
 
 ## Pruebas
 
+<<<<<<< HEAD
 Desde `api_graficas`, con el entorno activo y `requirements-dev.txt` instalado:
 
 ```bash
@@ -76,6 +84,9 @@ pytest
 - `tests/payloads.py`: una petición mínima válida por graficador.
 
 Ejecutar las pruebas antes de cada commit.
+=======
+Las pruebas automáticas se mantienen fuera del repositorio.
+>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 
 ## Agregar un graficador
 
@@ -97,9 +108,14 @@ Ejecutar las pruebas antes de cada commit.
        return _responder_png(<Grafica>Grafico, peticion, "<grafica>")
    ```
 
+<<<<<<< HEAD
 5. **Pruebas:** agregar su petición mínima en `tests/payloads.py` (si falta, `pytest` falla). Si la
    estética se sobrescribe con `desde_estetica`, agregar su prueba en `tests/test_contratos.py`.
 6. Ejecutar `pytest`.
+=======
+5. Si la estética se sobrescribe con `desde_estetica`, los campos del dataclass de estilo deben llamarse
+   igual que los del schema: los nombres distintos se ignoran en silencio.
+>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 
 ## Rampas de color por variable (mapa_color)
 
@@ -116,7 +132,11 @@ Para agregar una variable:
 
 1. Agregarla a `RAMPAS_VARIABLE` (`app/utils/estilo/estilo_mapa_color.py`).
 2. Agregar el mismo nombre a `VariableMapa` (`app/schemas/mapa_color.py`).
+<<<<<<< HEAD
 3. Ejecutar `pytest`: falla si los dos listados no coinciden o si la rampa no existe en Matplotlib.
+=======
+3. Verificar que la rampa exista en Matplotlib (`matplotlib.colormaps`).
+>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 
 ## Tener en cuenta cada vez
 
