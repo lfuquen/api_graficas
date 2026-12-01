@@ -1,6 +1,10 @@
+import math
+import logging
 from typing import Annotated, List, Literal, Optional
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from .comun import EsteticaSchema, MAX_CELDAS_MAPA
+
+logger = logging.getLogger(__name__)
 
 # Grados decimales; inf/NaN no se aceptan como coordenada
 Longitud = Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)]
@@ -40,12 +44,27 @@ class PeticionMapaColor(BaseModel):
     unidades: Optional[str] = None   # solo con variable="generica"; las demas las toman del catalogo
     estetica: EsteticaSchema
 
+    @field_validator("z", mode="before")
+    @classmethod
+    def nan_como_sin_dato(cls, z):
+        # NaN/inf (p. ej. json.dumps de numpy/pandas) equivalen a null: celda sin dato
+        if not isinstance(z, list):
+            return z
+        return [
+            [None if isinstance(v, float) and not math.isfinite(v) else v for v in fila]
+            if isinstance(fila, list) else fila
+            for fila in z
+        ]
+
     @model_validator(mode="after")
     def validar_malla(self):
         if self.variable != "generica" and self.unidades is not None:
-            raise ValueError(
-                f"'unidades' solo se acepta con variable='generica'; '{self.variable}' las toma del catalogo"
+            # Prevalecen las unidades del catalogo; las de la peticion se descartan
+            logger.warning(
+                "mapa_color: unidades=%r ignoradas; '%s' usa las del catalogo",
+                self.unidades, self.variable,
             )
+            self.unidades = None
         if len(self.x) < 2 or len(self.y) < 2:
             raise ValueError("'x' e 'y' deben tener al menos 2 valores")
         n_celdas = len(self.x) * len(self.y)

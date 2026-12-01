@@ -69,6 +69,7 @@ Ejemplo: `API_GRAFICAS_NIVEL_LOG=DEBUG bash run_server-dev.sh`
   Son valores iniciales, a ajustar según el uso real de SOMO.
 - **Estética:** los campos de `estetica` no reconocidos (p. ej. mal escritos) responden 422.
 
+<<<<<<< HEAD
 ## Pruebas
 
 <<<<<<< HEAD
@@ -88,6 +89,8 @@ Ejecutar las pruebas antes de cada commit.
 Las pruebas automáticas se mantienen fuera del repositorio.
 >>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 
+=======
+>>>>>>> d3c12e8 (Ajustes y creación de Dockerfile y .dockerignore)
 ## Agregar un graficador
 
 1. **Schema:** crear `app/schemas/<grafica>.py` con `Peticion<Grafica>` (y su estética si la tiene)
@@ -123,6 +126,9 @@ Las pruebas automáticas se mantienen fuera del repositorio.
 `app/utils/estilo/estilo_mapa_color.py`) define su rampa, unidades, escala (`lineal` o `divergente` con
 su `centro`) y si la rampa va invertida; la petición no puede sobrescribirlos. `vmin`/`vmax` siguen
 siendo de la petición, porque dependen de los datos.
+
+Si la petición envía `unidades` con una variable del catálogo, no se rechaza: se ignoran, se usan las del
+catálogo y queda un aviso en el log con las unidades descartadas.
 
 Para una variable fuera del catálogo se usa `"variable": "generica"`: rampa lineal predeterminada
 (`turbo`) y `unidades` opcionales. Cada uso queda en el log, para identificar variables que conviene
