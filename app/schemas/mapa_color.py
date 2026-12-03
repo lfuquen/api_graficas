@@ -11,11 +11,11 @@ Longitud = Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)]
 Latitud = Annotated[float, Field(ge=-90, le=90, allow_inf_nan=False)]
 
 # Variables con rampa institucional (RAMPAS_VARIABLE en utils/estilo/estilo_mapa_color.py).
-<<<<<<< HEAD
+#<<<<<<< HEAD
 # Al agregar una, agregarla en ambos lugares; tests/test_contratos.py verifica que coincidan.
-=======
+
 # Al agregar una, agregarla en ambos lugares con el mismo nombre.
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
+#>>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 VariableMapa = Literal[
     "viento",
     "precipitacion",

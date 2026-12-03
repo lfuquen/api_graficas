@@ -4,35 +4,15 @@ API para la generación de los productos gráficos de SOMO según los estandares
 
 ## Para correr la aplicacion
 
-Ejecutar (activa el entorno `graficador_env` y lanza uvicorn desde `api_graficas`):
-
-```bash
-bash run_server-dev.sh
-```
-
-Alternativa manual, desde `api_graficas`:
-
-```bash
-source graficador_env/bin/activate
-uvicorn app.main:app --reload
-```
+Ejecutar `despliegue.sh` para desplegar el contenedor `api_graficas`:
 
 ## Dependencias
 
-<<<<<<< HEAD
-- `requirements.txt`: lo que la API necesita para funcionar.
-- `requirements-dev.txt`: lo anterior más las herramientas de desarrollo (notebooks).
+`requirements.txt`: lo que la API necesita para funcionar
 
-Con el entorno activo:
-
-```bash
-pip install -r requirements-dev.txt
-=======
-`requirements.txt` contiene lo que la API necesita para funcionar. Con el entorno activo:
-
+Para instalar las dependencias netas de la API
 ```bash
 pip install -r requirements.txt
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 ```
 
 ## Endpoints de operación
@@ -57,6 +37,7 @@ Los valores de `app/core/config.py` pueden sobrescribirse con variables de entor
 
 Ejemplo: `API_GRAFICAS_NIVEL_LOG=DEBUG bash run_server-dev.sh`
 
+
 ## Comportamiento a tener en cuenta
 
 - **Arranque:** la API verifica que existan las fuentes, el logo institucional y la costa de alta
@@ -69,28 +50,7 @@ Ejemplo: `API_GRAFICAS_NIVEL_LOG=DEBUG bash run_server-dev.sh`
   Son valores iniciales, a ajustar según el uso real de SOMO.
 - **Estética:** los campos de `estetica` no reconocidos (p. ej. mal escritos) responden 422.
 
-<<<<<<< HEAD
-## Pruebas
 
-<<<<<<< HEAD
-Desde `api_graficas`, con el entorno activo y `requirements-dev.txt` instalado:
-
-```bash
-pytest
-```
-
-- `tests/test_endpoints.py`: cada graficador genera un PNG válido, rechaza peticiones inválidas y
-  funciona con cada modo de marca de agua; además, validaciones y eficiencia (fuentes).
-- `tests/test_contratos.py`: los campos de los dataclasses de estilo coinciden con sus schemas.
-- `tests/payloads.py`: una petición mínima válida por graficador.
-
-Ejecutar las pruebas antes de cada commit.
-=======
-Las pruebas automáticas se mantienen fuera del repositorio.
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
-
-=======
->>>>>>> d3c12e8 (Ajustes y creación de Dockerfile y .dockerignore)
 ## Agregar un graficador
 
 1. **Schema:** crear `app/schemas/<grafica>.py` con `Peticion<Grafica>` (y su estética si la tiene)
@@ -111,14 +71,6 @@ Las pruebas automáticas se mantienen fuera del repositorio.
        return _responder_png(<Grafica>Grafico, peticion, "<grafica>")
    ```
 
-<<<<<<< HEAD
-5. **Pruebas:** agregar su petición mínima en `tests/payloads.py` (si falta, `pytest` falla). Si la
-   estética se sobrescribe con `desde_estetica`, agregar su prueba en `tests/test_contratos.py`.
-6. Ejecutar `pytest`.
-=======
-5. Si la estética se sobrescribe con `desde_estetica`, los campos del dataclass de estilo deben llamarse
-   igual que los del schema: los nombres distintos se ignoran en silencio.
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
 
 ## Rampas de color por variable (mapa_color)
 
@@ -138,11 +90,7 @@ Para agregar una variable:
 
 1. Agregarla a `RAMPAS_VARIABLE` (`app/utils/estilo/estilo_mapa_color.py`).
 2. Agregar el mismo nombre a `VariableMapa` (`app/schemas/mapa_color.py`).
-<<<<<<< HEAD
-3. Ejecutar `pytest`: falla si los dos listados no coinciden o si la rampa no existe en Matplotlib.
-=======
-3. Verificar que la rampa exista en Matplotlib (`matplotlib.colormaps`).
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
+
 
 ## Tener en cuenta cada vez
 
@@ -152,8 +100,4 @@ Para agregar una variable:
 
 ## Opcional
 
-Una sola vez, para poder lanzar el script con `./run_server-dev.sh`:
 
-```bash
-chmod +x run_server-dev.sh
-```

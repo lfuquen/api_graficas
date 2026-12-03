@@ -63,13 +63,9 @@ class RampaVariable:
     centro: float = 0.0                                 # solo escala divergente: valor del color neutro
 
 
-<<<<<<< HEAD
-# Catalogo de variables. Al agregar una, agregarla tambien a VariableMapa (schemas/mapa_color.py);
-# tests/test_contratos.py verifica que coincidan y que cada mapa exista en Matplotlib.
-=======
 # Catalogo de variables. Al agregar una, agregarla tambien a VariableMapa (schemas/mapa_color.py)
 # con el mismo nombre; cada mapa debe existir en Matplotlib.
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
+
 RAMPAS_VARIABLE = {
     "viento":              RampaVariable("cmo.rain",    "m/s"),
     "precipitacion":       RampaVariable("cmo.rain",    "mm"),
