@@ -4,13 +4,9 @@ __pycache__/
 salidas/
 fuentes/
 .pytest_cache/
-<<<<<<< HEAD
-=======
 tests/
 pytest.ini
 requirements-dev.txt
-<<<<<<< HEAD
->>>>>>> 0949993 (Base estable v1: robustez, operatividad y rampas por variable)
-=======
 run_server-dev.sh
->>>>>>> d3c12e8 (Ajustes y creación de Dockerfile y .dockerignore)
+.gitignore
+pytest.ini
