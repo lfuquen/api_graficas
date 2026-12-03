@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 from graficadores.base_grafica import BaseGrafico
-from schemas.schemas import PeticionRosaVientos, EsteticaSchema
+from schemas import PeticionRosaVientos, EsteticaSchema
 from utils.estilo import (
     EstiloRosaVientos,
     colores_por_intervalo,
@@ -95,11 +95,3 @@ class RosaVientosGrafico(BaseGrafico):
             acumulado += frecuencias[:, j]
 
         configurar_ejes_polares(ax, n)
-
-
-def dibujar(peticion: PeticionRosaVientos) -> bytes:
-    """
-    Enrutamiento a api/router.py
-    """
-    graficador = RosaVientosGrafico(estilo=peticion.estetica)
-    return graficador.render(peticion)

@@ -1,10 +1,11 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from graficadores.base_grafica import BaseGrafico
-from schemas.schemas import PeticionMapaColor, EsteticaSchema
+from schemas import PeticionMapaColor, EsteticaSchema
 from utils.estilo import (
     EstiloMapaColor,
     CRS_DATOS,
+    resolver_rampa,
     mapa_colores,
     normalizacion,
     agregar_barra_color,
@@ -31,8 +32,9 @@ class MapaColorGrafico(BaseGrafico):
         y = np.asarray(peticion.y, dtype=float)
         z = np.ma.masked_invalid(np.asarray(peticion.z, dtype=float))   # None -> NaN -> celda sin color
 
-        cmap = mapa_colores(estilo, peticion.divergente)
-        norm = normalizacion(z, peticion.vmin, peticion.vmax, peticion.divergente)
+        rampa = resolver_rampa(peticion.variable, peticion.unidades, estilo)
+        cmap = mapa_colores(rampa)
+        norm = normalizacion(z, peticion.vmin, peticion.vmax, rampa)
 
         if peticion.tipo == "contorno":
             malla = ax.contourf(x, y, z, levels=peticion.niveles or estilo.niveles,
@@ -46,12 +48,4 @@ class MapaColorGrafico(BaseGrafico):
 
         configurar_mapa_base(ax, x, y, estilo, self.props_tipograficas["etiquetas"],
                              media_celda=peticion.tipo == "celdas")
-        agregar_barra_color(ax, malla, peticion.unidades, self.props_tipograficas["etiquetas"])
-
-
-def dibujar(peticion: PeticionMapaColor) -> bytes:
-    """
-    Enrutamiento a api/router.py
-    """
-    graficador = MapaColorGrafico(estilo=peticion.estetica)
-    return graficador.render(peticion)
+        agregar_barra_color(ax, malla, rampa.unidades, self.props_tipograficas["etiquetas"])

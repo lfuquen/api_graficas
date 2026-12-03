@@ -8,8 +8,7 @@ from .rcparams import (
     paleta_colores,
     colores_extra,
     paleta_extendida,
-    aplicar_estilo,
-    sincronizar_seaborn
+    aplicar_estilo
 )
 from .marca_agua import (
     LOGO_PRINCIPAL,
@@ -31,6 +30,10 @@ from .estilo_rosa_vientos import (
 )
 from .estilo_mapa_color import (
     EstiloMapaColor,
+    RampaVariable,
+    RAMPAS_VARIABLE,
+    VARIABLE_GENERICA,
+    resolver_rampa,
     CRS_DATOS,
     mapa_colores,
     normalizacion,
@@ -50,8 +53,7 @@ __all__ = [
     "colores_extra",
     "paleta_extendida",
     "aplicar_estilo",
-    "sincronizar_seaborn",
-    
+
     # Marcas de agua
     "LOGO_PRINCIPAL",
     "marca_agua_localizada",
@@ -72,6 +74,10 @@ __all__ = [
 
     # Estilo de mapa de color
     "EstiloMapaColor",
+    "RampaVariable",
+    "RAMPAS_VARIABLE",
+    "VARIABLE_GENERICA",
+    "resolver_rampa",
     "CRS_DATOS",
     "mapa_colores",
     "normalizacion",

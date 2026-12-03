@@ -1,0 +1,11 @@
+graficador_env/
+*_env/
+fuentes/
+salidas/
+tests/
+.pytest_cache/
+**/__pycache__/
+.git/
+run_server-dev.sh
+requirements-dev.txt
+pytest.ini

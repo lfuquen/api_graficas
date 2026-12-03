@@ -2,7 +2,7 @@ import itertools
 import numpy as np
 import matplotlib.pyplot as plt
 from graficadores.base_grafica import BaseGrafico
-from schemas.schemas import PeticionBarras, EsteticaBarrasSchema
+from schemas import PeticionBarras, EsteticaBarrasSchema
 from utils.estilo import EstiloBarras, kwargs_barra, anotar_valores, configurar_rejilla, configurar_categorias
 
 
@@ -56,11 +56,3 @@ class BarrasGrafico(BaseGrafico):
 
         configurar_rejilla(ax, horizontal, estilo)
         configurar_categorias(ax, posiciones, categorias, horizontal, estilo)
-
-
-def dibujar(peticion: PeticionBarras) -> bytes:
-    """
-    Enrutamiento a api/router.py
-    """
-    graficador = BarrasGrafico(estilo=peticion.estetica)
-    return graficador.render(peticion)

@@ -1,6 +1,7 @@
 import logging
 from dataclasses import dataclass
 from functools import lru_cache
+from typing import Literal, Optional
 import numpy as np
 import shapefile
 from shapely import STRtree
@@ -31,9 +32,8 @@ class EstiloMapaColor:
     Configuracion predeterminada institucional para mapas de color.
     Solo declara lo que difiere de la base de Matplotlib y de aplicar_estilo().
     """
-    mapa_secuencial: str = "turbo"
-    mapa_divergente: str = "cmo.balance"
-    niveles: int = 12                 # niveles por defecto en modo contorno
+    mapa_generico: str = "turbo"      # rampa de variable="generica" (fuera del catalogo RAMPAS_VARIABLE)
+    niveles: int = 12                # niveles por defecto en modo contorno
     lineas_contorno: bool = False
     color_contorno: str = "k"
     grosor_contorno: float = 0.4
@@ -51,19 +51,66 @@ class EstiloMapaColor:
     max_marcas: int = 6               # maximo de marcas de coordenadas por eje
 
 
-def mapa_colores(estilo: EstiloMapaColor, divergente: bool):
-    return mpl.colormaps[estilo.mapa_divergente if divergente else estilo.mapa_secuencial]
+@dataclass(frozen=True)
+class RampaVariable:
+    """
+    Rampa de color institucional de una variable. La peticion no puede sobrescribirla.
+    """
+    mapa: str                                           # nombre en mpl.colormaps (incluye los "cmo.*" de cmocean)
+    unidades: str                                       # etiqueta de la barra de color
+    escala: Literal["lineal", "divergente"] = "lineal"
+    invertida: bool = False
+    centro: float = 0.0                                 # solo escala divergente: valor del color neutro
 
 
-def normalizacion(z: np.ma.MaskedArray, vmin, vmax, divergente: bool) -> Normalize:
+# Catalogo de variables. Al agregar una, agregarla tambien a VariableMapa (schemas/mapa_color.py)
+# con el mismo nombre; cada mapa debe existir en Matplotlib.
+
+RAMPAS_VARIABLE = {
+    "viento":              RampaVariable("cmo.rain",    "m/s"),
+    "precipitacion":       RampaVariable("cmo.rain",    "mm"),
+    "temperatura_aire":    RampaVariable("cmo.thermal", "°C"),
+    "presion_atmosferica": RampaVariable("cmo.balance", "hPa", escala="divergente", centro=1013),
+    "oleaje":              RampaVariable("jet",         "m"),
+    "swell":               RampaVariable("jet",         "m"),
+    "densidad":            RampaVariable("cmo.thermal", "kg/m³", invertida=True),
+    "corriente":           RampaVariable("cmo.speed",   "m/s"),
+    "temperatura_mar":     RampaVariable("cmo.thermal", "°C"),
+    "salinidad":           RampaVariable("cmo.haline",  "PSU", invertida=True),
+    "nivel_mar":           RampaVariable("cmo.curl",    "m",   escala="divergente", centro=0),
+}
+
+VARIABLE_GENERICA = "generica"
+
+
+def resolver_rampa(variable: str, unidades: Optional[str], estilo: EstiloMapaColor) -> RampaVariable:
     """
-    Divergente: escala simetrica alrededor de 0 para que el color neutro coincida con el cero.
-    Secuencial: vmin/vmax de la peticion o, si faltan, los de los datos.
+    Variables del catalogo: su rampa institucional.
+    Variable generica (fuera del catalogo): rampa lineal predeterminada con las unidades de la peticion.
     """
-    if divergente:
-        limites = [abs(v) for v in (vmin, vmax) if v is not None]
-        limite = max(limites) if limites else float(np.abs(z).max())
-        return Normalize(-limite, limite)
+    if variable != VARIABLE_GENERICA:
+        return RAMPAS_VARIABLE[variable]
+    # Registro para identificar variables que conviene agregar al catalogo
+    logger.info("mapa_color con variable generica (unidades=%r)", unidades)
+    return RampaVariable(estilo.mapa_generico, unidades or "")
+
+
+def mapa_colores(rampa: RampaVariable):
+    cmap = mpl.colormaps[rampa.mapa]
+    return cmap.reversed() if rampa.invertida else cmap
+
+
+def normalizacion(z: np.ma.MaskedArray, vmin, vmax, rampa: RampaVariable) -> Normalize:
+    """
+    Divergente: escala simetrica alrededor de rampa.centro para que el color neutro coincida con ese valor
+    (p. ej. 1013 hPa en presion, 0 m en nivel del mar).
+    Lineal: vmin/vmax de la peticion o, si faltan, los de los datos.
+    """
+    if rampa.escala == "divergente":
+        c = rampa.centro
+        distancias = [abs(v - c) for v in (vmin, vmax) if v is not None]
+        limite = max(distancias) if distancias else float(np.abs(z - c).max())
+        return Normalize(c - limite, c + limite)
     return Normalize(vmin, vmax)
 
 
